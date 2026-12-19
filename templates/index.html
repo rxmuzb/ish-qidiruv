@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Ish qidiryapsizmi? Mos vakansiyani toping.</h1>
+  <form class="search" method="get">
+    <input name="q" value="{{ q }}" placeholder="Lavozim, kompaniya yoki ko'nikma">
+    <select name="city"><option value="">Barcha shaharlar</option>{% for c in cities %}<option {{ 'selected' if c == city }}>{{ c }}</option>{% endfor %}</select>
+    <select name="category"><option value="">Barcha sohalar</option>{% for c in cats %}<option {{ 'selected' if c == category }}>{{ c }}</option>{% endfor %}</select>
+    <button>Qidirish</button>
+  </form>
+</section>
+<p class="count">{{ jobs|length }} ta vakansiya</p>
+<ul class="jobs">
+{% for j in jobs %}
+  <li><a href="{{ url_for('job_detail', job_id=j.id) }}">
+    <span class="logo">{{ j.company[0] }}</span>
+    <span class="info"><strong>{{ j.title }}</strong><small>{{ j.company }}, {{ j.city }} | {{ j.category }}</small></span>
+    <span class="salary">{{ j.salary }}</span></a></li>
+{% else %}
+  <li class="empty">Hech narsa topilmadi. Qidiruv so'zini qisqartiring yoki filtrni tozalang.</li>
+{% endfor %}
+</ul>
+{% endblock %}
