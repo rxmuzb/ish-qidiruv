@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IshTop - ish qidirish platformasi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<meta name="theme-color" content="#1F4FD8">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="{{ url_for('index') }}">IshTop</a>
+<div>{% if session.user_id %}<a href="{{ url_for('profile') }}">{{ session.user_name }}</a><a href="{{ url_for('logout') }}">Chiqish</a>
+{% else %}<a href="{{ url_for('login') }}">Kirish</a><a href="{{ url_for('register') }}">Ro'yxatdan o'tish</a>{% endif %}</div></div></nav>
+<main class="wrap">
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
+</body>
+</html>
